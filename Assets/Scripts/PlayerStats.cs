@@ -29,6 +29,9 @@ public class PlayerStats : MonoBehaviour
 
     public void AddNoble(float amount)
     {
+
+        if (emperiorAmount >= emperiorMaxAmount) return;
+
         emperiorAmount += amount;
         theEmperiorFillIMG.fillAmount = emperiorAmount;
         theEmperiorAmountTMP.text = (emperiorAmount * 10f).ToString();
@@ -36,6 +39,9 @@ public class PlayerStats : MonoBehaviour
 
     public void AddJustice(float amount)
     {
+
+        if (justiceAmount >= justiceMaxAmount) return;
+
         justiceAmount += amount;
         justiceFillIMG.fillAmount = justiceAmount;
         justiceAmountTMP.text = (justiceAmount * 10f).ToString();

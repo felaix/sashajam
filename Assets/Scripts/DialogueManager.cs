@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private TMP_Text resultTMP;
 
     [SerializeField] private TMP_Text titleTMP;
+
+    [SerializeField] private Image encounterIMG;
 
     [SerializeField] private int level;
 
@@ -52,6 +55,9 @@ public class DialogueManager : MonoBehaviour
 
         Dialogue currentDialogue = dialogues[level];
 
+        // Icon
+        encounterIMG.sprite = dialogues[level].encounterSprite;
+
         // title
         titleTMP.text = currentDialogue.title;
 
@@ -74,9 +80,10 @@ public class Dialogue
 {
     public string title;
 
-    [Header("Encounter Dialogue")]
+    [Header("Encounter")]
     public string dialogue_1;
     public string dialogue_2;
+    public Sprite encounterSprite;
 
     [Header("Player Choices")]
     public string choice_1;
